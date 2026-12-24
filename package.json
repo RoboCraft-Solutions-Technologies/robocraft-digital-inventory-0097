@@ -1,0 +1,7 @@
+{
+  "name": "robocraft-digital-inventory",
+  "private": true,
+  "packageManager": "pnpm@9.15.0",
+  "scripts": {"dev": "turbo dev", "build": "turbo build", "lint": "turbo lint", "typecheck": "turbo typecheck", "db:generate": "pnpm --filter @robocraft/database db:generate", "db:migrate": "pnpm --filter @robocraft/database db:migrate"},
+  "devDependencies": {"turbo": "^2.3.3", "typescript": "^5.7.2"}
+}
