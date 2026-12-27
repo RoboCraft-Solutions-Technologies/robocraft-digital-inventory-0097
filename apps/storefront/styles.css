@@ -1,0 +1,564 @@
+/* ==========================================
+   Global & Typography
+   ========================================== */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  src: local('DM Sans'), local('DM Sans'),
+       url('/fonts/dm-sans.woff2') format('woff2'),
+       url('/fonts/dm-sans.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 400 700;
+  src: local('Space Grotesk'), local('Space Grotesk'),
+       url('/fonts/space-grotesk.woff2') format('woff2'),
+       url('/fonts/space-grotesk.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'DM Mono';
+  font-style: normal;
+  font-weight: 400 500;
+  src: local('DM Mono'), local('DM Mono'),
+       url('/fonts/dm-mono.woff2') format('woff2'),
+       url('/fonts/dm-mono.woff') format('woff');
+}
+
+:root {
+  --ink: #202b28;
+  --paper: #f7f7f3;
+  --orange: #eb5b38;
+  --line: #e8e9e3;
+  --muted: #868b83;
+  --success: #689271;
+  --warning: #ed7956;
+  --error: #bf6860;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ==========================================
+   Image optimization utilities
+   ========================================== */
+.img-placeholder {
+  background: var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+}
+
+/* ==========================================
+   Components
+   ========================================== */
+.global-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-for-light,
+.logo-for-dark {
+  width: 24px;
+  height: 24px;
+}
+
+.primary-nav a {
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.primary-nav a:hover {
+  color: var(--orange);
+}
+
+.primary-nav a + a {
+  margin-left: 24px;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.icon-button {
+  background: none;
+  border: none;
+  padding: 8px;
+  cursor: pointer;
+  color: var(--muted);
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.icon-button:hover {
+  color: var(--ink);
+  background: var(--line);
+  border-radius: 4px;
+}
+
+.bag-button {
+  position: relative;
+}
+
+.bag-button span {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: var(--orange);
+  color: white;
+  border-radius: 10px;
+  padding: 2px 6px;
+  font-size: 10px;
+  min-width: 16px;
+  text-align: center;
+}
+
+.theme-toggle {
+  padding: 6px;
+}
+
+.mobile-menu {
+  position: relative;
+}
+
+.mobile-menu summary {
+  cursor: pointer;
+  padding: 8px;
+}
+
+.mobile-menu-panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: none;
+  padding: 16px;
+  margin-top: 8px;
+  display: none;
+}
+
+.mobile-menu[open] .mobile-menu-panel {
+  display: block;
+}
+
+.mobile-menu-panel a {
+  display: block;
+  padding: 8px 0;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 13px;
+  border-bottom: 1px solid var(--line);
+}
+
+.mobile-menu-panel a:last-child {
+  border-bottom: none;
+}
+
+.footer-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 24px 0;
+}
+
+.footer-links {
+  display: flex;
+  gap: 24px;
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.footer-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 12px;
+  transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+  color: var(--orange);
+}
+
+.footer-bottom {
+  padding: 24px 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* ==========================================
+   Hero & Feature Sections
+   ========================================== */
+.hero-panel,
+.feature-grid,
+.shop-section,
+.learning-panel {
+  padding: 96px 0;
+}
+
+@media (max-width: 950px) {
+  .hero-panel,
+  .feature-grid,
+  .shop-section,
+  .learning-panel {
+    padding: 64px 0;
+  }
+}
+
+@media (max-width: 620px) {
+  .hero-panel,
+  .feature-grid,
+  .shop-section,
+  .learning-panel {
+    padding: 48px 0;
+  }
+}
+
+.hero-copy,
+.learning-copy,
+.shop-heading {
+  max-width: 640px;
+}
+
+.eyebrow {
+  font: 900 11px 'DM Mono';
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.hero-copy h1,
+.learning-copy h2,
+.feature-panel h2,
+.shop-heading h2,
+.product-card h3 {
+  font: 500 32px 'Space Grotesk';
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+  line-height: 1.2;
+}
+
+.hero-copy p,
+.learning-copy p,
+.feature-panel p {
+  font-size: 16px;
+  color: var(--muted);
+  margin: 0 0 24px;
+  max-width: 480px;
+}
+
+.hero-actions,
+.feature-actions,
+.product-bottom {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: var(--orange);
+  color: white;
+  border-radius: 20px;
+  font: 500 13px 'DM Sans';
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.pill:hover {
+  background: #ff7847;
+}
+
+.text-link {
+  color: var(--orange);
+  text-decoration: none;
+  font: 500 13px 'DM Sans';
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.text-link:hover {
+  color: #ff7847;
+}
+
+.arrow-icon {
+  width: 12px;
+  height: 12px;
+}
+
+/* ==========================================
+   Shop Section
+   ========================================== */
+.shop-section {
+  background: var(--paper);
+}
+
+.shop-heading {
+  margin-bottom: 40px;
+}
+
+.shop-heading .eyebrow {
+  margin-bottom: 8px;
+}
+
+.product-grid {
+  display: grid;
+  gap: 24px;
+}
+
+@media (min-width: 950px) {
+  .product-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 620px) and (max-width: 950px) {
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 620px) {
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================
+   Product Card
+   ========================================== */
+.product-card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+}
+
+.product-card .media-slot {
+  aspect-ratio: 16/9;
+  background: var(--line);
+}
+
+.product-card .product-bottom {
+  padding: 12px 16px;
+  border-top: 1px solid var(--line);
+}
+
+/* ==========================================
+   Stock badges
+   ========================================== */
+.stock {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font: 500 11px 'DM Mono';
+}
+
+.stock.low {
+  background: #fff4f0;
+  color: var(--warning);
+}
+
+.stock.normal {
+  background: #f0fff4;
+  color: var(--success);
+}
+
+/* ==========================================
+   Feature Panels
+   ========================================== */
+.feature-grid {
+  display: grid;
+  gap: 24px;
+}
+
+@media (min-width: 950px) {
+  .feature-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 620px) and (max-width: 950px) {
+  .feature-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 620px) {
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.feature-panel {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.feature-panel .media-slot {
+  aspect-ratio: 16/9;
+  background: var(--line);
+}
+
+/* ==========================================
+   Learning Panel
+   ========================================== */
+.learning-panel {
+  background: var(--paper);
+  text-align: center;
+}
+
+.learning-copy {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+/* ==========================================
+   Announcement bar
+   ========================================== */
+.announcement {
+  background: var(--line);
+  padding: 16px 24px;
+  font-size: 13px;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.announcement a {
+  color: var(--orange);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* ==========================================
+   Legal Pages
+   ========================================== */
+.legal-shell {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 96px 0;
+}
+
+.legal-hero {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.faq-list {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.faq-item {
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.faq-item:last-child {
+  border-bottom: none;
+}
+
+.faq-item h2 {
+  font: 500 18px 'Space Grotesk';
+  margin: 0 0 8px;
+  color: var(--ink);
+}
+
+.faq-item p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ==========================================
+   Product Media Placeholder
+   ========================================== */
+.media-slot {
+  background: var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 180px;
+}
+
+/* ==========================================
+   Focus states
+   ========================================== */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+
+/* ==========================================
+   Reduced motion for transitions
+   ========================================== */
+@media (prefers-reduced-motion: reduce) {
+  .product-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}

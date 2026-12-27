@@ -1,7 +1,10 @@
 import type { Metadata } from 'next';
 import { SiteFooter, SiteHeader } from '../components/site-chrome';
 
-export const metadata: Metadata = { title: 'FAQs | RoboCraft', description: 'Answers about product availability and browsing the RoboCraft storefront.' };
+export const metadata: Metadata = {
+  title: 'FAQs | RoboCraft',
+  description: 'Answers about product availability and browsing the RoboCraft storefront',
+};
 
 const questions = [
   {

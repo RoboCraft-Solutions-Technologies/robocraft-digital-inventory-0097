@@ -1,7 +1,10 @@
 import type { Metadata } from 'next';
 import { SiteFooter, SiteHeader } from '../components/site-chrome';
 
-export const metadata: Metadata = { title: 'Privacy Policy | RoboCraft', description: 'RoboCraft privacy policy draft for review before launch.' };
+export const metadata: Metadata = {
+  title: 'Privacy Policy | RoboCraft',
+  description: 'RoboCraft privacy policy draft for review before launch',
+};
 
 const sections = [
   ['Information we collect', '[Describe the personal information collected through the storefront, accounts, orders, support requests, and device or usage data.]'],
