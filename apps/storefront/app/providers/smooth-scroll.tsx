@@ -8,22 +8,26 @@ export function SmoothScroll() {
     if (window.matchMedia('(pointer: coarse)').matches) return;
 
     let disposed = false;
-    let rafId = 0;
     let lenis: import('lenis').default | null = null;
+    let tick: ((time: number) => void) | null = null;
+    let gsapRef: typeof import('gsap').gsap | null = null;
 
-    import('lenis').then(({ default: Lenis }) => {
-      if (disposed) return;
-      lenis = new Lenis({ duration: 1.1, smoothWheel: true });
-      const frame = (time: number) => {
-        lenis?.raf(time);
-        rafId = requestAnimationFrame(frame);
-      };
-      rafId = requestAnimationFrame(frame);
-    });
+    Promise.all([import('lenis'), import('gsap'), import('gsap/ScrollTrigger')]).then(
+      ([{ default: Lenis }, { gsap }, { ScrollTrigger }]) => {
+        if (disposed) return;
+        gsap.registerPlugin(ScrollTrigger);
+        gsapRef = gsap;
+        lenis = new Lenis({ duration: 1.05, smoothWheel: true });
+        lenis.on('scroll', ScrollTrigger.update);
+        tick = (time: number) => lenis?.raf(time * 1000);
+        gsap.ticker.add(tick);
+        gsap.ticker.lagSmoothing(0);
+      }
+    );
 
     return () => {
       disposed = true;
-      cancelAnimationFrame(rafId);
+      if (tick && gsapRef) gsapRef.ticker.remove(tick);
       lenis?.destroy();
     };
   }, []);
