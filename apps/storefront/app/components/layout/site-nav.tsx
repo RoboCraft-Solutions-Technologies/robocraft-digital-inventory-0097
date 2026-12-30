@@ -1,6 +1,6 @@
 'use client';
 
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -13,7 +13,6 @@ const EASE = [0.25, 0.1, 0.25, 1] as const;
 export function SiteNav() {
   const pathname = usePathname();
   const { count } = useCart();
-  const reducedMotion = useReducedMotion();
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileSection, setMobileSection] = useState<string | null>(null);
@@ -139,10 +138,10 @@ export function SiteNav() {
             <motion.div
               id="mega-menu"
               key={openItem.label}
-              initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
+              initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
-              transition={{ duration: reducedMotion ? 0.01 : 0.3, ease: EASE }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.3, ease: EASE }}
               className="absolute inset-x-0 top-full hidden border-b border-line/40 bg-white/95 backdrop-blur-2xl md:block"
             >
               <div className="mx-auto max-w-[1024px] px-6 py-12">
@@ -173,10 +172,10 @@ export function SiteNav() {
             <motion.div
               id="mobile-menu"
               key="mobile-menu"
-              initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
+              initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
-              transition={{ duration: reducedMotion ? 0.01 : 0.3, ease: EASE }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.3, ease: EASE }}
               className="absolute inset-x-0 top-full max-h-[calc(100dvh-44px)] overflow-y-auto border-b border-line/40 bg-white/95 backdrop-blur-2xl md:hidden"
             >
               <ul className="px-6 py-4">

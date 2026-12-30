@@ -1,6 +1,6 @@
 'use client';
 
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
@@ -11,7 +11,6 @@ const EASE = [0.25, 0.1, 0.25, 1] as const;
 export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [query, setQuery] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
-  const reduced = useReducedMotion();
   const results = filterProducts({ query });
 
   useEffect(() => {
@@ -39,10 +38,10 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
           aria-modal="true"
           aria-label="Search RoboCraft"
           className="fixed inset-0 z-[80] overflow-y-auto bg-white"
-          initial={reduced ? { opacity: 0 } : { opacity: 0, y: -12 }}
+          initial={{ opacity: 0, y: -12 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={reduced ? { opacity: 0 } : { opacity: 0, y: -12 }}
-          transition={{ duration: reduced ? 0.01 : 0.35, ease: EASE }}
+          exit={{ opacity: 0, y: -12 }}
+          transition={{ duration: 0.35, ease: EASE }}
         >
           <div className="mx-auto max-w-[980px] px-6 py-8">
             <div className="flex items-center gap-6">

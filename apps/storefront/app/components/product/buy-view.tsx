@@ -61,7 +61,7 @@ export function BuyView({ product }: { product: Product }) {
                       activeImage === index ? 'opacity-100' : 'opacity-55 hover:opacity-80'
                     }`}
                   >
-                    <Image src={image.src} alt="" fill sizes="80px" className="object-cover" />
+                    <Image src={image.src} alt="" fill sizes="80px" priority={index === 0} className="object-cover" />
                   </button>
                 ))}
               </div>

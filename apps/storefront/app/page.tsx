@@ -89,7 +89,7 @@ export default function Home() {
             alt="Servo Motion Pack in low light"
             sizes="100vw"
             strength={14}
-            className="absolute inset-0"
+            className="absolute inset-0 h-full w-full"
           />
           <div className="absolute inset-x-0 top-0 flex flex-col items-center px-6 pt-[8%] text-center">
             <p className="text-caption mb-3 text-white/55">SERVO MOTION PACK</p>

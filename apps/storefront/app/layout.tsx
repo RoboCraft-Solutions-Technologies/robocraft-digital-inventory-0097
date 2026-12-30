@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { MotionConfig } from 'framer-motion';
 import { SiteFooter } from './components/layout/site-footer';
 import { SiteNav } from './components/layout/site-nav';
 import { brand } from './data/navigation';
@@ -26,14 +27,16 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en">
       <body className="min-h-dvh bg-white text-ink">
         <a className="skip-link" href="#main">Skip to content</a>
-        <AccountProvider>
-          <CartProvider>
-            <SmoothScroll />
-            <SiteNav />
-            <main id="main">{children}</main>
-            <SiteFooter />
-          </CartProvider>
-        </AccountProvider>
+        <MotionConfig reducedMotion="user">
+          <AccountProvider>
+            <CartProvider>
+              <SmoothScroll />
+              <SiteNav />
+              <main id="main">{children}</main>
+              <SiteFooter />
+            </CartProvider>
+          </AccountProvider>
+        </MotionConfig>
       </body>
     </html>
   );
