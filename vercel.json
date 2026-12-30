@@ -1,0 +1,6 @@
+{
+  "buildCommand": "pnpm --filter @robocraft/storefront build",
+  "outputDirectory": "apps/storefront/.next",
+  "installCommand": "pnpm install --frozen-lockfile",
+  "framework": "nextjs"
+}
