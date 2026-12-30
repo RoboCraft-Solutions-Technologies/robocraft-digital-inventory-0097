@@ -1,13 +1,49 @@
-const products = [
-  { name: 'RoboCraft X1 Explorer', category: 'ROBOTICS KIT', price: '₹8,499', color: 'orange', shape: 'rover', stock: 'In stock' },
-  { name: 'Circuit Lab Starter', category: 'ELECTRONICS', price: '₹2,799', color: 'blue', shape: 'circuit', stock: 'Only 4 left' },
-  { name: 'Servo Motion Pack', category: 'COMPONENTS', price: '₹1,299', color: 'cream', shape: 'servo', stock: 'In stock' },
-];
-export default function Home() { return <main>
-  <header className="nav"><a className="brand" href="#top"><span className="brand-mark">R</span> ROBOCRAFT</a><nav><a href="#shop">Shop</a><a href="#story">Our world</a><a href="http://localhost:3001">Studio ↗</a></nav><button className="bag">Bag <span>0</span></button></header>
-  <section id="top" className="hero"><div className="hero-copy"><p className="eyebrow"><span className="dot"/> BUILT FOR BIG IDEAS</p><h1>Make the<br/>future <em>move.</em></h1><p className="hero-text">Thoughtful robotics kits and components for curious minds. Start with a spark. Build something real.</p><a className="primary" href="#shop">Explore the collection <span>↗</span></a><div className="hero-note"><span>01 / 03</span><span>Tools for the next generation</span></div></div><div className="hero-art"><div className="sun"/><div className="art-label">FIELD NOTES<br/><b>NO. 001 — X1</b></div><div className="rover"><div className="antenna"/><div className="rover-top"><i/><i/><i/></div><div className="rover-body"><div className="screen"><span>R</span></div><div className="grill"><i/><i/><i/></div><div className="lens"/></div><div className="wheel w1"/><div className="wheel w2"/><div className="wheel w3"/></div><div className="art-caption">ROBOCRAFT X1 EXPLORER <span>↗</span></div><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="asterisk">✳</div></div></section>
-  <section className="ticker"><span>DESIGNED TO DISCOVER</span><b>✳</b><span>MADE TO BE BUILT</span><b>✳</b><span>READY FOR WHAT’S NEXT</span><b>✳</b><span>DESIGNED TO DISCOVER</span></section>
-  <section id="shop" className="shop"><div className="section-head"><div><p className="eyebrow">THE WORKSHOP / 001</p><h2>Good things<br/><em>in motion.</em></h2></div><p className="section-intro">A considered collection for your first build, your next experiment, and every idea in between.</p></div><div className="products">{products.map((p, i)=><article className="product" key={p.name}><div className={`product-art ${p.color}`}><span className="product-index">0{i+1} / ROBOCRAFT</span><div className={`mini-object ${p.shape}`}>{p.shape==='circuit' ? <><i/><i/><i/><b>+</b></> : p.shape==='servo' ? <><i/><b>R</b></> : <><i/><i/><b>R</b></>}</div><span className="arrow">↗</span></div><div className="product-meta"><div><p className="eyebrow">{p.category}</p><h3>{p.name}</h3></div><strong>{p.price}</strong></div><div className="product-foot"><span><i className={p.stock.startsWith('Only')?'low':''}/> {p.stock}</span><button aria-label={`View ${p.name}`}>Add to bag <b>+</b></button></div></article>)}</div></section>
-  <section id="story" className="manifesto"><div className="manifesto-mark">✳</div><p>GOOD IDEAS<br/>DESERVE <em>GOOD TOOLS.</em></p><span>Thoughtfully made for hands-on learning, fearless tinkering, and the joy of figuring it out.</span></section>
-  <footer><a className="brand" href="#top"><span className="brand-mark">R</span> ROBOCRAFT</a><span>MAKE SOMETHING MOVE.</span><span>© 2026 ROBOCRAFT</span></footer>
- </main>; }
+import { getImageProps } from 'next/image';
+import Link from 'next/link';
+
+const alt = 'RoboCraft X1 Explorer robotics kit — labelled placeholder image';
+
+export default function Home() {
+  const desktop = getImageProps({
+    src: '/media/hero-x1-desktop.webp',
+    alt,
+    fill: true,
+    priority: true,
+    sizes: '100vw',
+  });
+  const mobile = getImageProps({
+    src: '/media/hero-x1-mobile.webp',
+    alt,
+    fill: true,
+    sizes: '100vw',
+  });
+
+  return (
+    <section aria-labelledby="hero-title" className="relative overflow-hidden bg-surface">
+      <div className="relative aspect-[4/5] w-full md:aspect-[16/9]">
+        <picture>
+          <source media="(max-width: 767px)" srcSet={mobile.props.srcSet} sizes={mobile.props.sizes} />
+          <img {...desktop.props} className="object-cover object-center" />
+        </picture>
+        <div className="absolute inset-x-0 top-0 flex flex-col items-center px-6 pt-[8%] text-center md:pt-[7%]">
+          <p className="text-caption mb-3 font-medium text-muted">ROBOCRAFT X1 EXPLORER</p>
+          <h1 id="hero-title" className="text-hero max-w-[900px] text-ink">
+            Make the future move.
+          </h1>
+          <p className="text-body mt-4 max-w-[520px] text-muted">
+            A build-from-scratch rover for curious minds. Start with a spark, finish with
+            something real.
+          </p>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <Link href="/products/robocraft-x1-explorer" className="pill-button pill-primary">
+              Learn more
+            </Link>
+            <Link href="/products/robocraft-x1-explorer/buy" className="pill-button pill-secondary">
+              Buy
+            </Link>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

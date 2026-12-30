@@ -1,0 +1,189 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+
+  --color-ink: #1d1d1f;
+  --color-muted: #6e6e73;
+  --color-surface: #f5f5f7;
+  --color-line: #d2d2d7;
+  --color-accent: #0071e3;
+  --color-accent-hover: #0077ed;
+
+  --radius-card: 18px;
+  --radius-card-lg: 28px;
+
+  --ease-brand: cubic-bezier(0.25, 0.1, 0.25, 1);
+
+  --container-text: 980px;
+  --container-media: 1440px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: #ffffff;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.47;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: #ffffff;
+  }
+}
+
+@utility text-hero {
+  font-size: 40px;
+  line-height: 44px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+
+  @media (min-width: 768px) {
+    font-size: 80px;
+    line-height: 84px;
+  }
+}
+
+@utility text-section {
+  font-size: clamp(36px, 5vw, 56px);
+  line-height: 1.08;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+@utility text-body {
+  font-size: 17px;
+  line-height: 1.47;
+}
+
+@utility text-caption {
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+}
+
+@utility section-space {
+  padding-block: 64px;
+
+  @media (min-width: 768px) {
+    padding-block: clamp(120px, 10vw, 160px);
+  }
+}
+
+@utility shell-text {
+  width: 100%;
+  max-width: 980px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+@utility shell-media {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 0;
+
+  @media (min-width: 768px) {
+    padding-inline: 24px;
+  }
+}
+
+@layer components {
+  .pill-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding-inline: 22px;
+    border-radius: 9999px;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.2;
+    transition: background-color 200ms var(--ease-brand), color 200ms var(--ease-brand),
+      opacity 200ms var(--ease-brand), transform 200ms var(--ease-brand);
+    cursor: pointer;
+  }
+
+  .pill-primary {
+    background-color: var(--color-accent);
+    color: #ffffff;
+  }
+
+  .pill-primary:hover {
+    background-color: var(--color-accent-hover);
+  }
+
+  .pill-secondary {
+    background-color: transparent;
+    color: var(--color-accent);
+    border: 1px solid var(--color-accent);
+  }
+
+  .pill-secondary:hover {
+    background-color: var(--color-accent);
+    color: #ffffff;
+  }
+
+  .pill-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .pill-button:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+.skip-link {
+  position: fixed;
+  top: -64px;
+  left: 16px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 9999px;
+  background: var(--color-ink);
+  color: #ffffff;
+  font-size: 13px;
+  transition: top 200ms var(--ease-brand);
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
