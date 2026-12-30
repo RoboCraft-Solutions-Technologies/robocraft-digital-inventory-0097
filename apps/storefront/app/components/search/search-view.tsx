@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useMemo, useState } from 'react';
@@ -102,15 +101,12 @@ export function SearchView() {
                 href={`/products/${product.slug}`}
                 className="mx-auto grid max-w-[1440px] items-center gap-8 px-6 py-12 md:grid-cols-[240px_1fr_auto] md:gap-14 md:py-16"
               >
-                <div className="relative aspect-square w-full max-w-[240px] overflow-hidden">
-                  <Image
-                    src={product.gallery[0].src}
-                    alt={product.gallery[0].alt}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 240px"
-                    className="object-cover"
-                  />
-                </div>
+                <div
+                  aria-hidden="true"
+                  className={`aspect-square w-full max-w-[240px] ${
+                    index % 2 === 0 ? 'bg-[#e9e9ee]' : 'bg-surface'
+                  }`}
+                />
                 <div>
                   <p className="text-caption text-muted">{product.category.replace('-', ' ')}</p>
                   <h2 className="mt-2 text-[32px] font-semibold tracking-[-0.02em] md:text-[44px]">
@@ -135,7 +131,7 @@ export function SearchView() {
           <div className="mt-8 text-white">
             <Accordion
               items={[
-                { question: 'Where do I start?', answer: 'Circuit Lab Starter teaches the basics of breadboards and sensors. X1 Explorer is the flagship build for anyone ready to assemble a complete rover.' },
+                { question: 'Where do I start?', answer: 'Circuit Lab Starter teaches the basics of breadboards and sensors. Xumi Explorer is the flagship build for anyone ready to assemble a complete rover.' },
                 { question: 'Are parts compatible across kits?', answer: 'Yes. All RoboCraft products share a 20 mm mounting grid and standard 3-pin PWM connectors.' },
                 { question: 'How does shipping work?', answer: 'Standard delivery is 4–6 business days and express is 1–2 business days. This storefront uses mock checkout.' },
               ]}

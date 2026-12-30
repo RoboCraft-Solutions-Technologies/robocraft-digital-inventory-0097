@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import { useEffect, useRef } from 'react';
 import { ButtonLink } from '../ui/button';
 
@@ -10,11 +9,13 @@ export interface StoryStep {
   body: string;
 }
 
+const LIGHT_TONES = ['bg-[#f5f5f7]', 'bg-[#ededf0]', 'bg-[#e5e5ea]'];
+const DARK_TONES = ['bg-[#101012]', 'bg-[#17171a]', 'bg-[#1d1d1f]'];
+
 export function PinnedStory({
   eyebrow,
   name,
   steps,
-  images,
   ctaHref,
   ctaLabel,
   dark = false,
@@ -22,7 +23,6 @@ export function PinnedStory({
   eyebrow: string;
   name: string;
   steps: StoryStep[];
-  images: string[];
   ctaHref: string;
   ctaLabel: string;
   dark?: boolean;
@@ -43,7 +43,7 @@ export function PinnedStory({
       gsap.registerPlugin(ScrollTrigger);
       ctx = gsap.context(() => {
         const stepEls = gsap.utils.toArray<HTMLElement>('[data-story-step]');
-        const imageEls = gsap.utils.toArray<HTMLElement>('[data-story-image]');
+        const layerEls = gsap.utils.toArray<HTMLElement>('[data-story-image]');
         const stage = element.querySelector<HTMLElement>('[data-story-stage]');
 
         const tl = gsap.timeline({
@@ -66,12 +66,12 @@ export function PinnedStory({
           );
         }
 
-        imageEls.forEach((img, index) => {
+        layerEls.forEach((layer, index) => {
           if (index === 0) {
-            tl.set(img, { opacity: 1 }, 0);
+            tl.set(layer, { opacity: 1 }, 0);
           } else {
-            tl.fromTo(img, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: 'none' }, index - 0.35);
-            tl.to(imageEls[index - 1], { opacity: 0, duration: 0.35, ease: 'none' }, index - 0.35);
+            tl.fromTo(layer, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: 'none' }, index - 0.35);
+            tl.to(layerEls[index - 1], { opacity: 0, duration: 0.35, ease: 'none' }, index - 0.35);
           }
         });
 
@@ -92,36 +92,24 @@ export function PinnedStory({
     };
   }, [steps.length]);
 
+  const tones = dark ? DARK_TONES : LIGHT_TONES;
+
   return (
     <section
       ref={root}
-      aria-labelledby={`story-${eyebrow}`}
+      aria-label={eyebrow}
       className={`relative min-h-dvh overflow-hidden ${dark ? 'bg-black text-white' : 'bg-white text-ink'}`}
     >
       <div className="mx-auto flex min-h-dvh max-w-[1440px] flex-col justify-between px-6 py-16 md:py-24">
         <p className={`text-caption font-medium ${dark ? 'text-white/55' : 'text-muted'}`}>{eyebrow}</p>
 
-        <div className="relative my-8 flex flex-1 flex-col items-center justify-center md:my-0">
-          <div data-story-stage className="relative aspect-[4/3] w-full max-w-[980px] md:aspect-[16/9]">
-            {images.map((src, index) => (
-              <div key={src} data-story-image className="absolute inset-0">
-                <Image
-                  src={src}
-                  alt={`${name} — view ${index + 1}`}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 980px"
-                  className="object-contain"
-                />
-              </div>
-            ))}
-          </div>
-
-          <div className="relative mt-8 w-full max-w-[980px] md:absolute md:inset-x-0 md:top-6 md:mt-0">
-            {steps.map((step, index) => (
+        <div className="relative my-8 flex flex-1 flex-col items-center justify-center gap-8 md:my-0 md:flex-row md:items-center md:justify-around md:gap-12">
+          <div className="relative w-full max-w-[980px] md:w-1/2">
+            {steps.map((step) => (
               <div
                 key={step.label}
                 data-story-step
-                className="mb-8 md:absolute md:inset-x-0 md:mb-0"
+                className="mb-8 md:mb-0"
               >
                 <p className={`text-caption mb-3 ${dark ? 'text-white/55' : 'text-muted'}`}>{step.label}</p>
                 <h2 className="text-section max-w-[820px]">{step.title}</h2>
@@ -130,6 +118,29 @@ export function PinnedStory({
                 </p>
               </div>
             ))}
+          </div>
+
+          <div
+            data-story-stage
+            aria-hidden="true"
+            className="relative aspect-[4/3] w-full max-w-[980px] overflow-hidden md:aspect-[16/9] md:w-1/2"
+          >
+            {steps.map((_, index) => (
+              <div
+                key={index}
+                data-story-image
+                className={`absolute inset-0 ${tones[index % tones.length]}`}
+              />
+            ))}
+            <div className="absolute inset-x-6 top-1/2 -translate-y-1/2 md:inset-x-12">
+              <p
+                className={`select-none text-center text-[18vw] font-semibold leading-none tracking-[-0.04em] md:text-[13vw] ${
+                  dark ? 'text-white/[0.06]' : 'text-ink/[0.055]'
+                }`}
+              >
+                {String(steps.length).padStart(2, '0')}
+              </p>
+            </div>
           </div>
         </div>
 

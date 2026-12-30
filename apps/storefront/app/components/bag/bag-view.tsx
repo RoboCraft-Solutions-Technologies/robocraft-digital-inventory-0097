@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { formatPrice } from '../../data/repository';
 import { useCart } from '../../providers/cart-provider';
@@ -36,16 +35,9 @@ export function BagView() {
               >
                 <Link
                   href={`/products/${item.product.slug}`}
-                  className="relative aspect-square w-full overflow-hidden bg-surface"
-                >
-                  <Image
-                    src={item.product.gallery[0].src}
-                    alt={item.product.gallery[0].alt}
-                    fill
-                    sizes="(max-width: 768px) 96px, 180px"
-                    className="object-cover"
-                  />
-                </Link>
+                  aria-label={`View ${item.product.name}`}
+                  className="block aspect-square w-full bg-surface"
+                />
 
                 <div>
                   <p className="text-caption text-muted">{item.product.name}</p>

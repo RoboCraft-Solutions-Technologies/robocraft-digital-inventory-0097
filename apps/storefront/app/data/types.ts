@@ -8,9 +8,10 @@ export interface Availability {
   showExactCount: boolean;
 }
 
-export interface MediaAsset {
-  src: string;
-  alt: string;
+export interface ProductView {
+  label: string;
+  title: string;
+  detail: string;
 }
 
 export interface ProductVariant {
@@ -27,8 +28,6 @@ export interface StoryChapter {
   eyebrow: string;
   title: string;
   body: string;
-  image: string;
-  imageAlt: string;
 }
 
 export interface Product {
@@ -39,10 +38,7 @@ export interface Product {
   description: string;
   category: CategoryId;
   startingPrice: number;
-  heroDesktop: string;
-  heroMobile: string;
-  darkHero: string;
-  gallery: MediaAsset[];
+  views: ProductView[];
   variants: ProductVariant[];
   chapters: StoryChapter[];
   specs: Array<{ label: string; value: string }>;
@@ -97,7 +93,6 @@ export interface Order {
     productSlug: string;
     variantId: string;
     variantName: string;
-    image: string;
     quantity: number;
     unitPrice: number;
   }>;

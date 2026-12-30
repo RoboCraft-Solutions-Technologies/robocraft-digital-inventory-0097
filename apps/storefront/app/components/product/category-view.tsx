@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';
@@ -127,25 +126,21 @@ export function CategoryView() {
               product.variants[0].reserved
             );
             const isComparing = compareIds.includes(product.id);
+            const flipped = index % 2 === 1;
             return (
               <article
                 key={product.id}
-                className={`w-full ${index % 2 === 0 ? 'bg-white' : 'bg-surface'}`}
+                className={`w-full ${flipped ? 'bg-surface' : 'bg-white'}`}
               >
                 <div className="mx-auto grid max-w-[1440px] items-center gap-10 px-6 py-16 md:grid-cols-2 md:gap-16 md:py-24">
                   <Link
                     href={`/products/${product.slug}`}
-                    className="group relative block aspect-square w-full overflow-hidden"
-                  >
-                    <Image
-                      src={product.gallery[0].src}
-                      alt={product.gallery[0].alt}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 50vw"
-                      className="object-cover transition-transform duration-700 ease-brand group-hover:scale-[1.03]"
-                    />
-                  </Link>
-                  <div>
+                    aria-label={`View ${product.name}`}
+                    className={`block aspect-square w-full overflow-hidden ${flipped ? 'bg-[#e9e9ee]' : 'bg-surface'} ${
+                      flipped ? 'md:order-2' : ''
+                    }`}
+                  />
+                  <div className={flipped ? 'md:order-1' : ''}>
                     <p className="text-caption mb-4 text-muted">
                       {categories.find((c) => c.id === product.category)?.name}
                     </p>

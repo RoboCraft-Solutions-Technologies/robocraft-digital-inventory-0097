@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { formatPrice } from '../../data/repository';
@@ -82,7 +81,6 @@ export function CheckoutView() {
         productSlug: item.product.slug,
         variantId: item.variantId,
         variantName: item.variant.name,
-        image: item.product.gallery[0].src,
         quantity: item.quantity,
         unitPrice: item.variant.price,
       })),
@@ -228,9 +226,7 @@ export function CheckoutView() {
             <ul className="mt-8">
               {resolvedItems.map((item) => (
                 <li key={`${item.productId}-${item.variantId}`} className="flex gap-4 border-b border-line/60 py-5">
-                  <div className="relative h-16 w-16 shrink-0 overflow-hidden bg-surface">
-                    <Image src={item.product.gallery[0].src} alt="" fill sizes="64px" className="object-cover" />
-                  </div>
+                  <div aria-hidden="true" className="h-16 w-16 shrink-0 bg-surface" />
                   <div className="min-w-0 flex-1">
                     <p className="text-[15px] font-medium">{item.product.name}</p>
                     <p className="text-caption text-muted">{item.variant.name} · Qty {item.quantity}</p>

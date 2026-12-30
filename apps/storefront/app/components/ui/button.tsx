@@ -53,7 +53,7 @@ export function ButtonLink({
 }: CommonProps & { href: string; external?: boolean }) {
   if (external) {
     return (
-      <a href={href} className={`pill-button ${styles[variant]} ${className}`}>
+      <a href={href} target="_blank" rel="noopener noreferrer" className={`pill-button ${styles[variant]} ${className}`}>
         {children}
       </a>
     );

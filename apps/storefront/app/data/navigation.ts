@@ -24,7 +24,7 @@ export const navItems: NavItem[] = [
     label: 'Explore',
     href: '/products/robocraft-x1-explorer',
     children: [
-      { label: 'X1 Explorer', description: 'The flagship build-from-scratch rover.', href: '/products/robocraft-x1-explorer' },
+      { label: 'Xumi Explorer', description: 'The flagship build-from-scratch rover.', href: '/products/robocraft-x1-explorer' },
       { label: 'Circuit Lab Starter', description: 'Twenty-four guided experiments.', href: '/products/circuit-lab-starter' },
       { label: 'How it works', description: 'From first circuit to first autonomous drive.', href: '/support#how-it-works' },
     ],
@@ -46,7 +46,7 @@ export const footerColumns = [
   {
     title: 'Explore',
     links: [
-      { label: 'X1 Explorer', href: '/products/robocraft-x1-explorer' },
+      { label: 'Xumi Explorer', href: '/products/robocraft-x1-explorer' },
       { label: 'Compare kits', href: '/category#compare' },
       { label: 'How it works', href: '/support#how-it-works' },
       { label: 'FAQ', href: '/support#faq' },

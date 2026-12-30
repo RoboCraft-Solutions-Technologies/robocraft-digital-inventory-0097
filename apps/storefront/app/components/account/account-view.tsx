@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { formatPrice } from '../../data/repository';
 import { useAccount } from '../../providers/account-provider';
@@ -76,9 +75,7 @@ export function AccountView() {
                   <div className="mt-6 flex flex-wrap gap-4">
                     {order.items.map((item) => (
                       <div key={`${item.productId}-${item.variantId}`} className="flex items-center gap-3">
-                        <div className="relative h-14 w-14 overflow-hidden bg-white/10">
-                          <Image src={item.image} alt="" fill sizes="56px" className="object-cover" />
-                        </div>
+                        <div aria-hidden="true" className="h-14 w-14 shrink-0 bg-white/10" />
                         <div>
                           <p className="text-[14px] text-white/85">{item.productName}</p>
                           <p className="text-caption text-white/45">{item.variantName} · Qty {item.quantity}</p>

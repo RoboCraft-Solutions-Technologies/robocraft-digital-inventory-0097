@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
@@ -14,7 +13,7 @@ export function BuyView({ product }: { product: Product }) {
   const { add } = useCart();
   const router = useRouter();
   const [variantId, setVariantId] = useState(product.variants[0].id);
-  const [activeImage, setActiveImage] = useState(0);
+  const [activeView, setActiveView] = useState(0);
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
 
@@ -39,30 +38,19 @@ export function BuyView({ product }: { product: Product }) {
 
           <div className="grid gap-14 md:grid-cols-[1.15fr_0.85fr] md:gap-20">
             <div className="md:sticky md:top-20 md:self-start">
-              <div className="relative aspect-square w-full overflow-hidden bg-surface">
-                <Image
-                  src={product.gallery[activeImage].src}
-                  alt={product.gallery[activeImage].alt}
-                  fill
-                  priority
-                  sizes="(max-width: 768px) 100vw, 55vw"
-                  className="object-cover"
-                />
-              </div>
-              <div className="mt-3 flex gap-3">
-                {product.gallery.map((image, index) => (
+              <div aria-hidden="true" className="aspect-square w-full bg-surface" />
+              <div className="mt-4 flex gap-3">
+                {product.views.map((view, index) => (
                   <button
-                    key={image.src}
+                    key={view.label}
                     type="button"
-                    onClick={() => setActiveImage(index)}
-                    aria-label={`View image ${index + 1}`}
-                    aria-pressed={activeImage === index}
-                    className={`relative aspect-square w-20 overflow-hidden bg-surface transition-opacity duration-200 ${
-                      activeImage === index ? 'opacity-100' : 'opacity-55 hover:opacity-80'
+                    onClick={() => setActiveView(index)}
+                    aria-label={`View ${index + 1}: ${view.label}`}
+                    aria-pressed={activeView === index}
+                    className={`aspect-square w-20 bg-surface transition-opacity duration-200 ${
+                      activeView === index ? 'opacity-100' : 'opacity-45 hover:opacity-75'
                     }`}
-                  >
-                    <Image src={image.src} alt="" fill sizes="80px" priority={index === 0} className="object-cover" />
-                  </button>
+                  />
                 ))}
               </div>
             </div>

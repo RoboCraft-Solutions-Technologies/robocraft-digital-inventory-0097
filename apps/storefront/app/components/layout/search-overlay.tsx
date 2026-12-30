@@ -1,7 +1,6 @@
 'use client';
 
 import { AnimatePresence, motion } from 'framer-motion';
-import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { filterProducts, formatPrice } from '../../data/repository';
@@ -87,15 +86,7 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
                         onClick={onClose}
                         className="group flex items-center gap-6 py-5 transition-opacity duration-200 hover:opacity-70"
                       >
-                        <div className="relative h-20 w-20 shrink-0 overflow-hidden bg-surface">
-                          <Image
-                            src={product.gallery[0].src}
-                            alt=""
-                            fill
-                            sizes="80px"
-                            className="object-cover"
-                          />
-                        </div>
+                        <div aria-hidden="true" className="h-20 w-20 shrink-0 bg-surface" />
                         <div className="min-w-0 flex-1">
                           <p className="text-caption text-muted">{product.category.replace('-', ' ')}</p>
                           <p className="text-[20px] font-semibold tracking-[-0.015em]">{product.name}</p>

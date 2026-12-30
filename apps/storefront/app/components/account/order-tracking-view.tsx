@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { formatPrice } from '../../data/repository';
 import type { Order } from '../../data/types';
@@ -84,9 +83,7 @@ export function OrderTrackingView({ id }: { id: string }) {
           <ul className="mt-10">
             {order.items.map((item) => (
               <li key={`${item.productId}-${item.variantId}`} className="flex items-center gap-6 border-t border-white/15 py-6">
-                <div className="relative h-20 w-20 shrink-0 overflow-hidden bg-white/10">
-                  <Image src={item.image} alt="" fill sizes="80px" className="object-cover" />
-                </div>
+                <div aria-hidden="true" className="h-20 w-20 shrink-0 bg-white/10" />
                 <div className="min-w-0 flex-1">
                   <Link href={`/products/${item.productSlug}`} className="text-[19px] font-semibold hover:underline">
                     {item.productName}

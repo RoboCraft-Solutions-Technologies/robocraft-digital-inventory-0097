@@ -1,21 +1,14 @@
 'use client';
 
-import Image from 'next/image';
 import { useEffect, useRef } from 'react';
 
-export function ParallaxImage({
-  src,
-  alt,
+export function ParallaxPanel({
   className = '',
-  sizes = '100vw',
-  priority = false,
-  strength = 12,
+  tone = 'bg-white/[0.05]',
+  strength = 14,
 }: {
-  src: string;
-  alt: string;
   className?: string;
-  sizes?: string;
-  priority?: boolean;
+  tone?: string;
   strength?: number;
 }) {
   const wrapper = useRef<HTMLDivElement>(null);
@@ -32,11 +25,10 @@ export function ParallaxImage({
       gsap.registerPlugin(ScrollTrigger);
       ctx = gsap.context(() => {
         gsap.fromTo(
-          element.querySelector('img'),
-          { yPercent: -strength / 2, scale: 1 + strength / 200 },
+          element.querySelector('[data-parallax-layer]'),
+          { yPercent: -strength },
           {
-            yPercent: strength / 2,
-            scale: 1 + strength / 200,
+            yPercent: strength,
             ease: 'none',
             scrollTrigger: {
               trigger: element,
@@ -56,8 +48,11 @@ export function ParallaxImage({
   }, [strength]);
 
   return (
-    <div ref={wrapper} className={`relative overflow-hidden ${className}`}>
-      <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" />
+    <div ref={wrapper} aria-hidden="true" className={`relative overflow-hidden ${className}`}>
+      <div
+        data-parallax-layer
+        className={`absolute inset-x-0 -top-1/4 h-[150%] ${tone}`}
+      />
     </div>
   );
 }

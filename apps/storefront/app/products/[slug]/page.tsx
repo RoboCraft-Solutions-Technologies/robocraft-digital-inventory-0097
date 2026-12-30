@@ -1,4 +1,3 @@
-import { getImageProps } from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { LineupCarousel } from '../../components/product/lineup-carousel';
@@ -31,28 +30,10 @@ export default async function ProductStoryPage({ params }: { params: Promise<{ s
   const firstVariant = product.variants[0];
   const availability = publicAvailability(firstVariant.onHand, firstVariant.reserved);
 
-  const desktop = getImageProps({
-    src: product.heroDesktop,
-    alt: `${product.name}, studio view`,
-    fill: true,
-    priority: true,
-    sizes: '100vw',
-  });
-  const mobile = getImageProps({
-    src: product.heroMobile,
-    alt: `${product.name}, studio view`,
-    fill: true,
-    sizes: '100vw',
-  });
-
   return (
     <>
       <section aria-labelledby="product-title" className="relative overflow-hidden bg-surface">
         <div className="relative aspect-[4/5] w-full md:aspect-[16/9]">
-          <picture>
-            <source media="(max-width: 767px)" srcSet={mobile.props.srcSet} sizes={mobile.props.sizes} />
-            <img {...desktop.props} className="object-cover object-center" />
-          </picture>
           <div className="absolute inset-x-0 top-0 flex flex-col items-center px-6 pt-[7%] text-center md:pt-[6%]">
             <p className="text-caption mb-3 font-medium text-muted">{product.name}</p>
             <h1 id="product-title" className="text-hero max-w-[960px] text-ink">
@@ -81,7 +62,6 @@ export default async function ProductStoryPage({ params }: { params: Promise<{ s
             title: chapter.title,
             body: chapter.body,
           }))}
-          images={product.gallery.map((image) => image.src)}
           ctaHref={`/products/${product.slug}/buy`}
           ctaLabel="Choose your variant"
           dark

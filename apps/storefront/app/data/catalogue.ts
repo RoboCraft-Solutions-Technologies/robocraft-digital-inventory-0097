@@ -1,4 +1,4 @@
-import type { Category, Product, StoryChapter } from './types';
+import type { Category, Product, ProductView, StoryChapter } from './types';
 
 export const categories: Category[] = [
   { id: 'robotics-kits', name: 'Robotics kits', description: 'Complete builds from chassis to code.' },
@@ -6,29 +6,31 @@ export const categories: Category[] = [
   { id: 'components', name: 'Components', description: 'Motors, servos, wheels, and modular parts.' },
 ];
 
-function chapters(slug: string, name: string): StoryChapter[] {
+function chapters(name: string): StoryChapter[] {
   return [
     {
       eyebrow: '01 / FORM',
       title: `Meet the ${name}.`,
       body: 'Every surface has a purpose. Clean geometry, honest materials, and a layout designed to be understood at a glance.',
-      image: `/media/${slug}-1.webp`,
-      imageAlt: `${name} front studio view`,
     },
     {
       eyebrow: '02 / ENGINEERING',
       title: 'Built to be opened.',
       body: 'No glue, no secrets. Modular mounting points and clearly labelled ports make every iteration feel effortless.',
-      image: `/media/${slug}-2.webp`,
-      imageAlt: `${name} detail view`,
     },
     {
       eyebrow: '03 / IN MOTION',
       title: 'From idea to movement.',
       body: 'Power up, load your first sketch, and watch a handful of parts become something that responds to the world.',
-      image: `/media/${slug}-3.webp`,
-      imageAlt: `${name} in low light`,
     },
+  ];
+}
+
+function views(name: string, details: [string, string, string]): ProductView[] {
+  return [
+    { label: '01 / FORM', title: name, detail: details[0] },
+    { label: '02 / ENGINEERING', title: 'Built to be opened.', detail: details[1] },
+    { label: '03 / IN MOTION', title: 'From idea to movement.', detail: details[2] },
   ];
 }
 
@@ -36,26 +38,23 @@ export const products: Product[] = [
   {
     id: 'rc-x1',
     slug: 'robocraft-x1-explorer',
-    name: 'RoboCraft X1 Explorer',
+    name: 'RoboCraft Xumi Explorer',
     tagline: 'A rover you build from the ground up.',
     description:
-      'The X1 Explorer brings chassis, motor control, sensing, and open-source firmware into one coherent build. Designed to be assembled in an afternoon and reconfigured for months.',
+      'The Xumi Explorer brings chassis, motor control, sensing, and open-source firmware into one coherent build. Designed to be assembled in an afternoon and reconfigured for months.',
     category: 'robotics-kits',
     startingPrice: 8499,
-    heroDesktop: '/media/hero-x1-explorer.webp',
-    heroMobile: '/media/hero-x1-explorer-mobile.webp',
-    darkHero: '/media/dark-x1-explorer.webp',
-    gallery: [
-      { src: '/media/x1-explorer-1.webp', alt: 'RoboCraft X1 Explorer studio view' },
-      { src: '/media/x1-explorer-2.webp', alt: 'RoboCraft X1 Explorer angled view' },
-      { src: '/media/x1-explorer-3.webp', alt: 'RoboCraft X1 Explorer in low light' },
-    ],
+    views: views('Xumi Explorer', [
+      'Anodised aluminium, 210 × 160 mm. Dual gear motors and a low centre of gravity.',
+      'Labelled ports, universal 20 mm mounting grid, and open firmware from the first boot.',
+      'Ultrasonic, line follow, and IMU sensing with 2.5 hours of untethered runtime.',
+    ]),
     variants: [
       { id: 'x1-graphite', name: 'Graphite', colour: 'Graphite', swatch: '#2c2c2e', price: 8499, onHand: 18, reserved: 2 },
       { id: 'x1-sand', name: 'Sand', colour: 'Sand', swatch: '#d8c8ad', price: 8499, onHand: 12, reserved: 0 },
       { id: 'x1-pro', name: 'Graphite / Sensor Pro', colour: 'Graphite', swatch: '#0071e3', price: 10499, onHand: 4, reserved: 1 },
     ],
-    chapters: chapters('x1-explorer', 'X1 Explorer'),
+    chapters: chapters('Xumi Explorer'),
     specs: [
       { label: 'Controller', value: 'ATmega328P, USB-C' },
       { label: 'Drive', value: 'Dual DC gear motors' },
@@ -64,7 +63,7 @@ export const products: Product[] = [
       { label: 'Battery', value: '7.4 V Li-ion pack, 2.5 hr runtime' },
       { label: 'Build time', value: 'Approximately 3 hours' },
     ],
-    inTheBox: ['X1 aluminium chassis kit', 'Core controller board', '2 × DC gear motors', 'Sensor suite', 'Rechargeable battery pack', 'Illustrated build guide'],
+    inTheBox: ['Xumi aluminium chassis kit', 'Core controller board', '2 × DC gear motors', 'Sensor suite', 'Rechargeable battery pack', 'Illustrated build guide'],
     featured: true,
   },
   {
@@ -76,19 +75,16 @@ export const products: Product[] = [
       'Learn the fundamentals by building them. The Circuit Lab Starter organises sensors, LEDs, resistors, and jumper leads so your first breadboard session starts with curiosity, not clutter.',
     category: 'electronics',
     startingPrice: 2799,
-    heroDesktop: '/media/hero-circuit-lab.webp',
-    heroMobile: '/media/hero-circuit-lab-mobile.webp',
-    darkHero: '/media/dark-circuit-lab.webp',
-    gallery: [
-      { src: '/media/circuit-lab-1.webp', alt: 'Circuit Lab Starter studio view' },
-      { src: '/media/circuit-lab-2.webp', alt: 'Circuit Lab Starter angled view' },
-      { src: '/media/circuit-lab-3.webp', alt: 'Circuit Lab Starter in low light' },
-    ],
+    views: views('Circuit Lab', [
+      '85+ curated parts arranged in a labelled compartment tray. Nothing to hunt for.',
+      'Solder-free breadboard power module with regulated USB-C 5 V output.',
+      '24 guided circuits, from your first LED to reading analogue sensors.',
+    ]),
     variants: [
       { id: 'cl-standard', name: 'Edition 01', colour: 'Slate', swatch: '#29464a', price: 2799, onHand: 5, reserved: 1 },
       { id: 'cl-plus', name: 'Edition 01 / Plus', colour: 'Blue', swatch: '#0071e3', price: 3499, onHand: 11, reserved: 0 },
     ],
-    chapters: chapters('circuit-lab', 'Circuit Lab'),
+    chapters: chapters('Circuit Lab'),
     specs: [
       { label: 'Experiments', value: '24 guided circuits' },
       { label: 'Power', value: 'USB-C 5 V regulated' },
@@ -109,19 +105,16 @@ export const products: Product[] = [
       'Four metal-geared micro servos with matching horns, brackets, and mounting hardware. Built for grippers, steering linkages, and articulated arms that hold their position.',
     category: 'components',
     startingPrice: 1299,
-    heroDesktop: '/media/hero-servo-motion.webp',
-    heroMobile: '/media/hero-servo-motion-mobile.webp',
-    darkHero: '/media/dark-servo-motion.webp',
-    gallery: [
-      { src: '/media/servo-motion-1.webp', alt: 'Servo Motion Pack studio view' },
-      { src: '/media/servo-motion-2.webp', alt: 'Servo Motion Pack angled view' },
-      { src: '/media/servo-motion-3.webp', alt: 'Servo Motion Pack in low light' },
-    ],
+    views: views('Servo Motion', [
+      'Four metal-geared micro servos with 9.4 kg·cm of holding torque at 4.8 V.',
+      'Standard 3-pin PWM connectors, single, double, and cross horns, mounting brackets.',
+      '180° programmable travel for steering linkages, grippers, and articulated arms.',
+    ]),
     variants: [
       { id: 'ser-4-pack', name: '4-piece set', colour: 'Sand', swatch: '#d4c3a3', price: 1299, onHand: 12, reserved: 0 },
       { id: 'ser-8-pack', name: '8-piece set', colour: 'Graphite', swatch: '#2c2c2e', price: 2399, onHand: 3, reserved: 0 },
     ],
-    chapters: chapters('servo-motion', 'Servo Motion Pack'),
+    chapters: chapters('Servo Motion Pack'),
     specs: [
       { label: 'Torque', value: '9.4 kg·cm at 4.8 V' },
       { label: 'Gears', value: 'Metal' },
@@ -142,26 +135,23 @@ export const products: Product[] = [
       'Distance, line, motion, and environmental sensing with pre-wired leads and a quick-reference card. Add perception to any RoboCraft chassis without hunting for matching connectors.',
     category: 'electronics',
     startingPrice: 2199,
-    heroDesktop: '/media/hero-sensor-field.webp',
-    heroMobile: '/media/hero-sensor-field-mobile.webp',
-    darkHero: '/media/dark-sensor-field.webp',
-    gallery: [
-      { src: '/media/sensor-field-1.webp', alt: 'Sensor Field Kit studio view' },
-      { src: '/media/sensor-field-2.webp', alt: 'Sensor Field Kit angled view' },
-      { src: '/media/sensor-field-3.webp', alt: 'Sensor Field Kit in low light' },
-    ],
+    views: views('Sensor Field', [
+      'Eight calibrated modules: ultrasonic, line, motion, temperature, and humidity.',
+      'Pre-wired, colour-coded leads with I²C, UART, and analogue interfaces.',
+      '3.3 V / 5 V tolerant and ready for Xumi Explorer or Core Board V2.',
+    ]),
     variants: [
       { id: 'sen-standard', name: 'Standard', colour: 'Teal', swatch: '#29464a', price: 2199, onHand: 3, reserved: 0 },
       { id: 'sen-pro', name: 'Pro / With IMU', colour: 'Blue', swatch: '#0071e3', price: 2899, onHand: 9, reserved: 1 },
     ],
-    chapters: chapters('sensor-field', 'Sensor Field Kit'),
+    chapters: chapters('Sensor Field Kit'),
     specs: [
       { label: 'Sensors', value: '8 calibrated modules' },
       { label: 'Interface', value: 'I²C, UART, analogue' },
       { label: 'Voltage', value: '3.3 V / 5 V tolerant' },
       { label: 'Leads', value: 'Pre-wired, colour coded' },
       { label: 'Guide', value: 'Quick-reference card' },
-      { label: 'Compatibility', value: 'X1 Explorer and Core Board' },
+      { label: 'Compatibility', value: 'Xumi Explorer and Core Board' },
     ],
     inTheBox: ['Ultrasonic range finder', 'Line follower array', 'PIR motion sensor', 'Temperature and humidity sensor', '8 pre-wired leads', 'Quick-reference card'],
   },
@@ -174,19 +164,16 @@ export const products: Product[] = [
       'Anodised aluminium plates, standoffs, and 70 mm wheels in a single modular kit. Prototype a rover, a gripper carrier, or a test bed and adjust the geometry as your idea evolves.',
     category: 'components',
     startingPrice: 1799,
-    heroDesktop: '/media/hero-chassis-builder.webp',
-    heroMobile: '/media/hero-chassis-builder-mobile.webp',
-    darkHero: '/media/dark-chassis-builder.webp',
-    gallery: [
-      { src: '/media/chassis-builder-1.webp', alt: 'Chassis Builder Set studio view' },
-      { src: '/media/chassis-builder-2.webp', alt: 'Chassis Builder Set angled view' },
-      { src: '/media/chassis-builder-3.webp', alt: 'Chassis Builder Set in low light' },
-    ],
+    views: views('Chassis Builder', [
+      'Four 3 mm anodised aluminium plates and rubber-treaded 70 mm wheels.',
+      'Universal 20 mm grid with 42 M3 stainless fasteners and a hex key included.',
+      'Rearrange plates and standoffs in minutes as your geometry evolves.',
+    ]),
     variants: [
       { id: 'ch-standard', name: 'Standard', colour: 'Silver', swatch: '#d8dade', price: 1799, onHand: 9, reserved: 1 },
       { id: 'ch-wide', name: 'Wide track', colour: 'Graphite', swatch: '#2c2c2e', price: 2199, onHand: 6, reserved: 0 },
     ],
-    chapters: chapters('chassis-builder', 'Chassis Builder Set'),
+    chapters: chapters('Chassis Builder Set'),
     specs: [
       { label: 'Material', value: 'Anodised aluminium, 3 mm' },
       { label: 'Wheel diameter', value: '70 mm, rubber tread' },
@@ -206,19 +193,16 @@ export const products: Product[] = [
       'A compact robotics controller with dual motor drivers, a six-axis IMU, and wireless telemetry built in. Plug in sensors and motors directly — no shield stacking required.',
     category: 'electronics',
     startingPrice: 1899,
-    heroDesktop: '/media/hero-core-board-v2.webp',
-    heroMobile: '/media/hero-core-board-v2-mobile.webp',
-    darkHero: '/media/dark-core-board-v2.webp',
-    gallery: [
-      { src: '/media/core-board-v2-1.webp', alt: 'Core Board V2 studio view' },
-      { src: '/media/core-board-v2-2.webp', alt: 'Core Board V2 angled view' },
-      { src: '/media/core-board-v2-3.webp', alt: 'Core Board V2 in low light' },
-    ],
+    views: views('Core Board V2', [
+      'ARM Cortex-M4 at 168 MHz with 12 GPIO and USB-C in a single compact board.',
+      'Two 1.5 A continuous motor drivers and a six-axis IMU built in — no shield stacking.',
+      '2.4 GHz telemetry and 6–12 V input for untethered testing and tuning.',
+    ]),
     variants: [
       { id: 'cb-standard', name: 'Board only', colour: 'Green', swatch: '#1c483a', price: 1899, onHand: 0, reserved: 0 },
       { id: 'cb-kit', name: 'Board + telemetry', colour: 'Blue', swatch: '#0071e3', price: 2499, onHand: 7, reserved: 1 },
     ],
-    chapters: chapters('core-board-v2', 'Core Board V2'),
+    chapters: chapters('Core Board V2'),
     specs: [
       { label: 'MCU', value: 'ARM Cortex-M4, 168 MHz' },
       { label: 'Motor drivers', value: '2 × 1.5 A continuous' },

@@ -1,6 +1,5 @@
-import { getImageProps } from 'next/image';
 import { LineupCarousel } from './components/product/lineup-carousel';
-import { ParallaxImage } from './components/motion/parallax-image';
+import { ParallaxPanel } from './components/motion/parallax-panel';
 import { PinnedStory } from './components/motion/pinned-story';
 import { ButtonLink } from './components/ui/button';
 import { Reveal, RevealItem, RevealStagger } from './components/ui/reveal';
@@ -12,30 +11,12 @@ export default function Home() {
   const circuit = products[1];
   const servo = products[2];
 
-  const desktop = getImageProps({
-    src: x1.heroDesktop,
-    alt: 'RoboCraft X1 Explorer rover kit, studio view',
-    fill: true,
-    priority: true,
-    sizes: '100vw',
-  });
-  const mobile = getImageProps({
-    src: x1.heroMobile,
-    alt: 'RoboCraft X1 Explorer rover kit, studio view',
-    fill: true,
-    sizes: '100vw',
-  });
-
   return (
     <>
-      <section aria-labelledby="hero-title" className="relative overflow-hidden bg-surface">
+      <section aria-labelledby="hero-title" className="relative overflow-hidden bg-[#f5f5f7]">
         <div className="relative aspect-[4/5] w-full md:aspect-[16/9]">
-          <picture>
-            <source media="(max-width: 767px)" srcSet={mobile.props.srcSet} sizes={mobile.props.sizes} />
-            <img {...desktop.props} className="object-cover object-center" />
-          </picture>
           <div className="absolute inset-x-0 top-0 flex flex-col items-center px-6 pt-[7%] text-center md:pt-[6%]">
-            <p className="text-caption mb-3 font-medium text-muted">ROBOCRAFT X1 EXPLORER</p>
+            <p className="text-caption mb-3 font-medium text-muted">ROBOCRAFT XUMI EXPLORER</p>
             <h1 id="hero-title" className="text-hero max-w-[920px] text-ink">
               Make the future move.
             </h1>
@@ -43,7 +24,7 @@ export default function Home() {
               A build-from-scratch rover for curious minds. Start with a spark, finish with something real.
             </p>
             <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-              <ButtonLink href={`/products/${x1.slug}`} variant="dark">Explore X1</ButtonLink>
+              <ButtonLink href="https://xumi-client-main.vercel.app/" variant="dark" external>Explore Xumi</ButtonLink>
               <ButtonLink href={`/products/${x1.slug}/buy`} variant="light">Buy</ButtonLink>
             </div>
           </div>
@@ -77,20 +58,13 @@ export default function Home() {
           title: chapter.title,
           body: chapter.body,
         }))}
-        images={circuit.gallery.map((image) => image.src)}
         ctaHref={`/products/${circuit.slug}`}
         ctaLabel={`Discover ${circuit.name}`}
       />
 
       <section className="relative overflow-hidden bg-black">
         <div className="relative aspect-[4/5] w-full md:aspect-[16/9]">
-          <ParallaxImage
-            src={servo.darkHero}
-            alt="Servo Motion Pack in low light"
-            sizes="100vw"
-            strength={14}
-            className="absolute inset-0 h-full w-full"
-          />
+          <ParallaxPanel className="absolute inset-0 h-full w-full" tone="bg-[#d2d2d7]" />
           <div className="absolute inset-x-0 top-0 flex flex-col items-center px-6 pt-[8%] text-center">
             <p className="text-caption mb-3 text-white/55">SERVO MOTION PACK</p>
             <h2 className="text-hero max-w-[900px] text-white">Precision in every turn.</h2>
@@ -113,9 +87,8 @@ export default function Home() {
           title: chapter.title,
           body: chapter.body,
         }))}
-        images={x1.gallery.map((image) => image.src)}
         ctaHref={`/products/${x1.slug}/buy`}
-        ctaLabel="Buy X1 Explorer"
+        ctaLabel="Buy Xumi Explorer"
       />
 
       <LineupCarousel items={featured} dark />
@@ -141,7 +114,6 @@ export default function Home() {
           </RevealItem>
         </RevealStagger>
       </section>
-
     </>
   );
 }

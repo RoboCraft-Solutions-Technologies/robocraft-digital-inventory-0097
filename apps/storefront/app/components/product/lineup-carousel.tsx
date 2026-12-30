@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { useRef } from 'react';
 import { formatPrice } from '../../data/repository';
@@ -20,7 +19,7 @@ export function LineupCarousel({ items, dark = false }: { items: Product[]; dark
       aria-labelledby="lineup-title"
       className={`section-space ${dark ? 'bg-black text-white' : 'bg-white text-ink'}`}
     >
-      <div className="shell-text mb-12 flex flex-wrap items-end justify-between gap-6">
+      <div         className="shell-text mb-12 flex flex-wrap items-end justify-evenly gap-6">
         <div>
           <p className={`text-caption mb-4 ${dark ? 'text-white/50' : 'text-muted'}`}>THE LINEUP</p>
           <h2 id="lineup-title" className="text-section">Everything fits together.</h2>
@@ -49,22 +48,17 @@ export function LineupCarousel({ items, dark = false }: { items: Product[]; dark
         </div>
       </div>
 
-      <div ref={row} className="snap-row gap-3 px-6 md:px-[6vw]">
+      <div ref={row}                 className="snap-row gap-3 px-8 md:px-[8vw]">
         {items.map((product) => (
           <Link
             key={product.id}
             href={`/products/${product.slug}`}
             className="group w-[82vw] shrink-0 snap-start sm:w-[58vw] md:w-[44vw] lg:w-[34vw]"
           >
-            <div className="relative aspect-square w-full overflow-hidden bg-surface">
-              <Image
-                src={product.gallery[0].src}
-                alt={product.gallery[0].alt}
-                fill
-                sizes="(max-width: 640px) 82vw, (max-width: 1024px) 44vw, 34vw"
-                className="object-cover transition-transform duration-700 ease-brand group-hover:scale-[1.03]"
-              />
-            </div>
+            <div
+              aria-hidden="true"
+              className={`aspect-square w-full ${dark ? 'bg-white/[0.06]' : 'bg-surface'}`}
+            />
             <div className="flex items-baseline justify-between gap-4 pt-5">
               <div>
                 <p className={`text-caption ${dark ? 'text-white/55' : 'text-muted'}`}>{product.tagline}</p>
