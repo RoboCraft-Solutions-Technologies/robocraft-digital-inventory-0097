@@ -1,3 +1,9 @@
+import dotenv from 'dotenv';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+dotenv.config({ path: path.resolve(__dirname, '../../../.env') });
+console.log('env path', path.resolve(__dirname, '../../../.env'), 'DB', !!process.env.DATABASE_URL);
 import express from 'express';
 import cors from 'cors';
 import { availabilityFor } from '@robocraft/contracts';
