@@ -137,14 +137,14 @@ app.post('/api/reservations', async (req, res, next) => {
     const variant = await prisma.productVariant.findFirst({ where: { id: String(variantId), status: 'ACTIVE', product: { status: 'PUBLISHED' } }, include: { inventory: true } });
     if (!variant || !variant.inventory) return res.status(404).json({ error: 'Variant not found' });
     const inv = variant.inventory;
-    const available = inv.onHandQuantity - inv.reservedQuantity;
-    if (quantity > available) return res.status(409).json({ error: 'Insufficient stock' });
     const expiresAt = new Date(Date.now() + 15 * 60 * 1000);
-    const [reservation] = await prisma.$transaction([
-      prisma.inventory.update({ where: { id: inv.id }, data: { reservedQuantity: { increment: quantity } } }),
-      prisma.inventoryReservation.create({ data: { inventoryId: inv.id, variantId, checkoutId, quantity, expiresAt } }),
-      prisma.inventoryMovement.create({ data: { inventoryId: inv.id, variantId, type: 'RESERVED', quantityDelta: quantity, reason: 'Checkout reservation' } })
-    ]);
+    const updated = await prisma.inventory.updateMany({
+      where: { id: inv.id, onHandQuantity: { gte: inv.reservedQuantity + quantity } },
+      data: { reservedQuantity: { increment: quantity } }
+    });
+    if (updated.count === 0) return res.status(409).json({ error: 'Insufficient stock' });
+    const reservation = await prisma.inventoryReservation.create({ data: { inventoryId: inv.id, variantId, checkoutId, quantity, expiresAt } });
+    await prisma.inventoryMovement.create({ data: { inventoryId: inv.id, variantId, type: 'RESERVED', quantityDelta: quantity, reason: 'Checkout reservation' } });
     res.status(201).json(reservation);
   } catch (error) { next(error); }
 });
