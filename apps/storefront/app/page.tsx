@@ -7,9 +7,9 @@ import { products } from './data/catalogue';
 
 export default function Home() {
   const featured = products.filter((product) => product.featured);
-  const x1 = products[0];
-  const circuit = products[1];
-  const servo = products[2];
+  const x1 = products[0] ?? null;
+  const circuit = products[1] ?? null;
+  const servo = products[2] ?? null;
 
   return (
     <>
